@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Silk Table | Fine Dining Experience</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-red': '#8B0000',
+                        'burgundy': '#800020',
+                        'gold': '#D4AF37',
+                        'cream': '#FFF8E7',
+                        'dark-wood': '#3E2723',
+                    },
+                    fontFamily: {
+                        'playfair': ['Playfair Display', 'serif'],
+                        'raleway': ['Raleway', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles */
+        body {
+            font-family: 'Raleway', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-section {
+            background-image: url('https://images.unsplash.com/photo-1515669097368-22e68427d265?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+        }
+        
+        .menu-category.active {
+            border-bottom: 2px solid #D4AF37;
+            color: #D4AF37;
+        }
+        
+        .menu-item {
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .reservation-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .reservation-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .language-dropdown {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .language-btn:hover .language-dropdown {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Animation for menu items */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .menu-category {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-dark-wood">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full bg-black bg-opacity-80 z-50 transition-all duration-300" id="main-nav">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-gold font-playfair text-2xl md:text-3xl">The Silk Table</a>
+            
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-white hover:text-gold transition-colors duration-300 nav-link">Home</a>
+                <a href="#menu" class="text-white hover:text-gold transition-colors duration-300 nav-link">Menu</a>
+                <a href="#about" class="text-white hover:text-gold transition-colors duration-300 nav-link">About</a>
+                <a href="#contact" class="text-white hover:text-gold transition-colors duration-300 nav-link">Contact</a>
+                
+                <!-- Language Selector -->
+                <div class="language-btn relative">
+                    <button class="text-white hover:text-gold flex items-center">
+                        <span id="current-language">EN</span>
+                        <i class="fas fa-chevron-down ml-2 text-xs"></i>
+                    </button>
+                    <div class="language-dropdown absolute right-0 mt-2 bg-black bg-opacity-90 rounded shadow-lg py-2 w-32">
+                        <a href="#" class="block px-4 py-2 text-white hover:bg-burgundy hover:text-gold transition-colors duration-300 language-option" data-lang="en">English</a>
+                        <a href="#" class="block px-4 py-2 text-white hover:bg-burgundy hover:text-gold transition-colors duration-300 language-option" data-lang="th">ไทย (Thai)</a>
+                        <a href="#" class="block px-4 py-2 text-white hover:bg-burgundy hover:text-gold transition-colors duration-300 language-option" data-lang="zh">中文 (Chinese)</a>
+                        <a href="#" class="block px-4 py-2 text-white hover:bg-burgundy hover:text-gold transition-colors duration-300 language-option" data-lang="ko">한국어 (Korean)</a>
+                        <a href="#" class="block px-4 py-2 text-white hover:bg-burgundy hover:text-gold transition-colors duration-300 language-option" data-lang="ja">日本語 (Japanese)</a>
+                        <a href="#" class="block px-4 py-2 text-white hover:bg-burgundy hover:text-gold transition-colors duration-300 language-option" data-lang="ru">Русский (Russian)</a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-white text-2xl" id="mobile-menu-button">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation -->
+        <div class="md:hidden bg-black bg-opacity-95 hidden" id="mobile-menu">
+            <div class="container mx-auto px-4 py-4 flex flex-col space-y-4">
+                <a href="#home" class="text-white hover:text-gold transition-colors duration-300 mobile-nav-link">Home</a>
+                <a href="#menu" class="text-white hover:text-gold transition-colors duration-300 mobile-nav-link">Menu</a>
+                <a href="#about" class="text-white hover:text-gold transition-colors duration-300 mobile-nav-link">About</a>
+                <a href="#contact" class="text-white hover:text-gold transition-colors duration-300 mobile-nav-link">Contact</a>
+                
+                <!-- Mobile Language Selector -->
+                <div class="border-t border-gray-800 pt-4">
+                    <p class="text-white mb-2">Language / ภาษา / 语言 / 언어 / 言語 / Язык:</p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button class="bg-burgundy text-white hover:bg-opacity-80 py-1 px-2 rounded text-sm language-option" data-lang="en">EN</button>
+                        <button class="bg-burgundy text-white hover:bg-opacity-80 py-1 px-2 rounded text-sm language-option" data-lang="th">ไทย</button>
+                        <button class="bg-burgundy text-white hover:bg-opacity-80 py-1 px-2 rounded text-sm language-option" data-lang="zh">中文</button>
+                        <button class="bg-burgundy text-white hover:bg-opacity-80 py-1 px-2 rounded text-sm language-option" data-lang="ko">한국어</button>
+                        <button class="bg-burgundy text-white hover:bg-opacity-80 py-1 px-2 rounded text-sm language-option" data-lang="ja">日本語</button>
+                        <button class="bg-burgundy text-white hover:bg-opacity-80 py-1 px-2 rounded text-sm language-option" data-lang="ru">Русский</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section flex items-center justify-center relative">
+        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+        <div class="container mx-auto px-4 z-10 text-center hero-content">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-playfair font-bold text-white mb-6" data-lang-key="hero-title">Elegance on a Plate</h1>
+            <p class="text-xl md:text-2xl text-white mb-8 max-w-3xl mx-auto" data-lang-key="hero-subtitle">Experience the art of fine dining with our exquisite fusion cuisine</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#menu" class="bg-gold hover:bg-opacity-90 text-dark-wood font-semibold py-3 px-8 rounded transition-all duration-300 text-lg">
+                    <span data-lang-key="view-menu">View Menu</span>
+                </a>
+                <a href="#reservation" class="bg-transparent border-2 border-white hover:bg-white hover:text-dark-wood text-white font-semibold py-3 px-8 rounded transition-all duration-300 text-lg">
+                    <span data-lang-key="book-now">Book Now</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-cream">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-playfair font-bold text-center mb-4" data-lang-key="menu-title">Our Menu</h2>
+            <div class="w-24 h-1 bg-gold mx-auto mb-12"></div>
+            
+            <!-- Menu Categories -->
+            <div class="flex flex-wrap justify-center gap-2 md:gap-8 mb-12 menu-categories">
+                <button class="menu-category active py-2 px-4 text-lg font-medium transition-colors duration-300" data-category="all">
+                    <span data-lang-key="all">All</span>
+                </button>
+                <button class="menu-category py-2 px-4 text-lg font-medium transition-colors duration-300" data-category="appetizers">
+                    <span data-lang-key="appetizers">Appetizers</span>
+                </button>
+                <button class="menu-category py-2 px-4 text-lg font-medium transition-colors duration-300" data-category="main">
+                    <span data-lang-key="main-courses">Main Courses</span>
+                </button>
+                <button class="menu-category py-2 px-4 text-lg font-medium transition-colors duration-300" data-category="desserts">
+                    <span data-lang-key="desserts">Desserts</span>
+                </button>
+                <button class="menu-category py-2 px-4 text-lg font-medium transition-colors duration-300" data-category="drinks">
+                    <span data-lang-key="drinks">Drinks</span>
+                </button>
+            </div>
+            
+            <!-- Menu Items -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 menu-items">
+                <!-- Appetizers -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-lg animate-fade-in" data-category="appetizers">
+                    <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Caviar Blini" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-playfair font-semibold" data-lang-key="caviar-blini">Caviar Blini</h3>
+                            <span class="text-gold font-semibold">$28</span>
+                        </div>
+                        <p class="text-gray-600 mb-4" data-lang-key="caviar-blini-desc">Classic Russian blini with premium caviar and crème fraîche</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500" data-lang-key="serves">Serves 1</span>
+                            <span class="text-deep-red font-semibold flex items-center">
+                                <i class="fas fa-star mr-1"></i>
+                                <span data-lang-key="popular">Popular</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-lg animate-fade-in" data-category="appetizers">
+                    <img src="https://images.unsplash.com/photo-1544025162-c2e1ea304ea4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Foie Gras" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-playfair font-semibold" data-lang-key="foie-gras">Foie Gras Terrine</h3>
+                            <span class="text-gold font-semibold">$32</span>
+                        </div>
+                        <p class="text-gray-600 mb-4" data-lang-key="foie-gras-desc">Pan-seared foie gras with caramelized apples and port wine reduction</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500" data-lang-key="serves">Serves 1</span>
+                            <span class="text-deep-red font-semibold flex items-center">
+                                <i class="fas fa-star mr-1"></i>
+                                <span data-lang-key="popular">Popular</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main Courses -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-lg animate-fade-in" data-category="main">
+                    <img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Wagyu Steak" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-playfair font-semibold" data-lang-key="wagyu-steak">A5 Wagyu Steak</h3>
+                            <span class="text-gold font-semibold">$85</span>
+                        </div>
+                        <p class="text-gray-600 mb-4" data-lang-key="wagyu-steak-desc">Japanese A5 Wagyu beef with seasonal vegetables and truffle potato gratin</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500" data-lang-key="serves">Serves 1</span>
+                            <span class="text-deep-red font-semibold flex items-center">
+                                <i class="fas fa-star mr-1"></i>
+                                <span data-lang-key="popular">Popular</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-lg animate-fade-in" data-category="main">
+                    <img src="https://images.unsplash.com/photo-1514326640560-7d063ef2aed5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Lobster" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-playfair font-semibold" data-lang-key="lobster">Maine Lobster</h3>
+                            <span class="text-gold font-semibold">$68</span>
+                        </div>
+                        <p class="text-gray-600 mb-4" data-lang-key="lobster-desc">Fresh Maine lobster with vanilla butter sauce and wild rice</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500" data-lang-key="serves">Serves 1</span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Desserts -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-lg animate-fade-in" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Chocolate Souffle" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-playfair font-semibold" data-lang-key="chocolate-souffle">Chocolate Soufflé</h3>
+                            <span class="text-gold font-semibold">$18</span>
+                        </div>
+                        <p class="text-gray-600 mb-4" data-lang-key="chocolate-souffle-desc">Warm chocolate soufflé with vanilla bean ice cream</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500" data-lang-key="serves">Serves 1</span>
+                            <span class="text-deep-red font-semibold flex items-center">
+                                <i class="fas fa-star mr-1"></i>
+                                <span data-lang-key="popular">Popular</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Drinks -->
+                <div class="menu-item bg-white rounded-lg overflow-hidden shadow-lg animate-fade-in" data-category="drinks">
+                    <img src="https://images.unsplash.com/photo-1550697286-8f2b682a92b6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Wine" class="w-full h-64 object-cover">
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-playfair font-semibold" data-lang-key="wine">Premium Wine Selection</h3>
+                            <span class="text-gold font-semibold">$90+</span>
+                        </div>
+                        <p class="text-gray-600 mb-4" data-lang-key="wine-desc">Curated collection of international wines</p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500" data-lang-key="per-bottle">Per Bottle</span>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-burgundy text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-playfair font-bold mb-6" data-lang-key="about-us">About Us</h2>
+                    <div class="w-24 h-1 bg-gold mb-8"></div>
+                    <p class="text-lg mb-6" data-lang-key="about-text-1">The Silk Table is a luxury dining destination that brings together the finest ingredients and culinary techniques from around the world.</p>
+                    <p class="text-lg mb-6" data-lang-key="about-text-2">Our award-winning chefs create exquisite dishes that tantalize the taste buds and provide an unforgettable dining experience.</p>
+                    <p class="text-lg" data-lang-key="about-text-3">We believe that dining is not just about food, but about creating memories that last a lifetime.</p>
+                </div>
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&q=80" alt="About The Silk Table" class="rounded-lg shadow-xl w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-cream">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-playfair font-bold text-center mb-4" data-lang-key="contact-us">Contact Us</h2>
+            <div class="w-24 h-1 bg-gold mx-auto mb-12"></div>
+            
+            <div class="flex flex-col md:flex-row gap-12">
+                <div class="md:w-1/2">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-playfair font-semibold mb-6" data-lang-key="visit-us">Visit Us</h3>
+                        <div class="flex items-start mb-4">
+                            <i class="fas fa-map-marker-alt text-gold mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <h4 class="font-semibold mb-1" data-lang-key="address">Address</h4>
+                                <p class="text-gray-600" data-lang-key="address-detail">123 Luxury Avenue, Bangkok 10120, Thailand</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start mb-4">
+                            <i class="fas fa-phone-alt text-gold mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <h4 class="font-semibold mb-1" data-lang-key="phone">Phone</h4>
+                                <p class="text-gray-600">+66 2 123 4567</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start mb-4">
+                            <i class="fas fa-envelope text-gold mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <h4 class="font-semibold mb-1" data-lang-key="email">Email</h4>
+                                <p class="text-gray-600">info@thesilktable.com</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <i class="fas fa-clock text-gold mt-1 mr-4 text-xl"></i>
+                            <div>
+                                <h4 class="font-semibold mb-1" data-lang-key="hours">Opening Hours</h4>
+                                <p class="text-gray-600" data-lang-key="hours-detail">Daily: 10:00 - 00:30</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <div class="bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-playfair font-semibold mb-6" data-lang-key="send-message">Send Us a Message</h3>
+                        <form id="contact-form">
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-700 mb-2" data-lang-key="your-name">Your Name</label>
+                                <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gold">
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-700 mb-2" data-lang-key="your-email">Your Email</label>
+                                <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gold">
+                            </div>
+                            <div class="mb-4">
+                                <label for="subject" class="block text-gray-700 mb-2" data-lang-key="subject">Subject</label>
+                                <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gold">
+                            </div>
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-700 mb-2" data-lang-key="your-message">Your Message</label>
+                                <textarea id="message" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gold"></textarea>
+                            </div>
+                            <button type="submit" class="bg-gold hover:bg-opacity-90 text-dark-wood font-semibold py-2 px-6 rounded transition-all duration-300">
+                                <span data-lang-key="send">Send</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <h3 class="text-2xl font-playfair font-bold text-gold mb-4">The Silk Table</h3>
+                    <p class="text-gray-400 max-w-xs" data-lang-key="footer-desc">Experience the epitome of fine dining with our exquisite fusion cuisine and elegant ambiance.</p>
+                </div>
+                
+                <div class="mb-8 md:mb-0">
+                    <h4 class="text-lg font-semibold mb-4" data-lang-key="quick-links">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-gold transition-colors duration-300" data-lang-key="home">Home</a></li>
+                        <li><a href="#menu" class="text-gray-400 hover:text-gold transition-colors duration-300" data-lang-key="menu">Menu</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-gold transition-colors duration-300" data-lang-key="about">About</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-gold transition-colors duration-300" data-lang-key="contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4" data-lang-key="follow-us">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 text-xl"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 text-xl"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-gold transition-colors duration-300 text-xl"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500">
+                <p>&copy; 2026 The Silk Table. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Reservation Button -->
+    <button id="reservation" class="fixed bottom-8 right-8 bg-gold hover:bg-opacity-90 text-dark-wood font-semibold py-3 px-6 rounded-full shadow-lg z-40 reservation-btn flex items-center">
+        <i class="fas fa-calendar-check mr-2"></i>
+        <span data-lang-key="book-table">Book Table</span>
+    </button>
+
+    <!-- Reservation Modal -->
+    <div id="reservation-modal" class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-playfair font-semibold" data-lang-key="make-reservation">Make a Reservation</h3>
+                <button id="close-modal" class="text-gray-500 hover:text-gray-700 text-2xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="reservation-form">
+                <div class="mb-4">
+                    <label for="res-name" class="block text-gray-700 mb-2" data-lang-key="your-name">Your Name</label>
+                    <input type="text" id="res-name" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gold">
+                </div>
+                <div class="mb-4">
+                    <label for="res-phone" class="block text-gray-700 mb-2" data-lang-key="phone-number">Phone Number</label>
+                    <input type="tel" id="res-phone" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gold">
+                </div>
+                <div class="mb-4">
+                    <label for="res-date" class="block text-gray-700 mb-2" data-lang-key="date">Date</label>
+                    <input type="date" id="res-date" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gold">
+                </div>
+                <div class="mb-4">
+                    <label for="res-time" class="block text-gray-700 mb-2" data-lang-key="time">Time</label>
+                    <input type="time" id="res-time" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gold">
+                </div>
+                <div class="mb-6">
+                    <label for="res-guests" class="block text-gray-700 mb-2" data-lang-key="number-of-guests">Number of Guests</label>
+                    <select id="res-guests" class="w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-gold">
+                        <option value="1">1 Guest</option>
+                        <option value="2">2 Guests</option>
+                        <option value="3">3 Guests</option>
+                        <option value="4">4 Guests</option>
+                        <option value="5">5 Guests</option>
+                        <option value="6">6 Guests</option>
+                        <option value="7">7 Guests</option>
+                        <option value="8">8 Guests</option>
+                        <option value="more">More than 8</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-gold hover:bg-opacity-90 text-dark-wood font-semibold py-3 px-6 rounded transition-all duration-300">
+                    <span data-lang-key="confirm-reservation">Confirm Reservation</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Language translations
+        const translations = {
+            en: {
+                'hero-title': 'Elegance on a Plate',
+                'hero-subtitle': 'Experience the art of fine dining with our exquisite fusion cuisine',
+                'view-menu': 'View Menu',
+                'book-now': 'Book Now',
+                'menu-title': 'Our Menu',
+                'all': 'All',
+                'appetizers': 'Appetizers',
+                'main-courses': 'Main Courses',
+                'desserts': 'Desserts',
+                'drinks': 'Drinks',
+                'caviar-blini': 'Caviar Blini',
+                'caviar-blini-desc': 'Classic Russian blini with premium caviar and crème fraîche',
+                'foie-gras': 'Foie Gras Terrine',
+                'foie-gras-desc': 'Pan-seared foie gras with caramelized apples and port wine reduction',
+                'wagyu-steak': 'A5 Wagyu Steak',
+                'wagyu-steak-desc': 'Japanese A5 Wagyu beef with seasonal vegetables and truffle potato gratin',
+                'lobster': 'Maine Lobster',
+                'lobster-desc': 'Fresh Maine lobster with vanilla butter sauce and wild rice',
+                'chocolate-souffle': 'Chocolate Soufflé',
+                'chocolate-souffle-desc': 'Warm chocolate soufflé with vanilla bean ice cream',
+                'wine': 'Premium Wine Selection',
+                'wine-desc': 'Curated collection of international wines',
+                'serves': 'Serves 1',
+                'per-bottle': 'Per Bottle',
+                'popular': 'Popular',
+                'about-us': 'About Us',
+                'about-text-1': 'The Silk Table is a luxury dining destination that brings together the finest ingredients and culinary techniques from around the world.',
+                'about-text-2': 'Our award-winning chefs create exquisite dishes that tantalize the taste buds and provide an unforgettable dining experience.',
+                'about-text-3': 'We believe that dining is not just about food, but about creating memories that last a lifetime.',
+                'contact-us': 'Contact Us',
+                'visit-us': 'Visit Us',
+                'address': 'Address',
+                'address-detail': '123 Luxury Avenue, Bangkok 10120, Thailand',
+                'phone': 'Phone',
+                'email': 'Email',
+                'hours': 'Opening Hours',
+                'hours-detail': 'Daily: 10:00 - 00:30',
+                'send-message': 'Send Us a Message',
+                'your-name': 'Your Name',
+                'your-email': 'Your Email',
+                'subject': 'Subject',
+                'your-message': 'Your Message',
+                'send': 'Send',
+                'footer-desc': 'Experience the epitome of fine dining with our exquisite fusion cuisine and elegant ambiance.',
+                'quick-links': 'Quick Links',
+                'home': 'Home',
+                'menu': 'Menu',
+                'about': 'About',
+                'contact': 'Contact',
+                'follow-us': 'Follow Us',
+                'book-table': 'Book Table',
+                'make-reservation': 'Make a Reservation',
+                'phone-number': 'Phone Number',
+                'date': 'Date',
+                'time': 'Time',
+                'number-of-guests': 'Number of Guests',
+                'confirm-reservation': 'Confirm Reservation'
+            },
+            th: {
+                'hero-title': 'ความงามบนจาน',
+                'hero-subtitle': 'สัมผัสศิลปะแห่งอาหารคุณภาพด้วยอาหารฟิวชั่นของเรา',
+                'view-menu': 'ดูเมนู',
+                'book-now': 'จองโต๊ะ',
+                'menu-title': 'เมนูของเรา',
+                'all': 'ทั้งหมด',
+                'appetizers': 'อาหารเริ่มต้น',
+                'main-courses': 'อาหารหลัก',
+                'desserts': 'ของหวาน',
+                'drinks': 'เครื่องดื่ม',
+                'caviar-blini': 'เควิเอียร์บลินี',
+                'caviar-blini-desc': 'บลินีรัสเซียคลาสสิกกับเควิเอียร์พรีเมี่ยมและครีมฟรีช',
+                'foie-gras': 'ฟัว Gras เทอร์รีน',
+                'foie-gras-desc': 'ฟัว Gras ทอดกระทะกับแอปเปิ้ลคาราเมลและซอสไวน์พอร์ต',
+                'wagyu-steak': 'สเต็กวากิยู A5',
+                'wagyu-steak-desc': 'เนื้อวากิยู A5 จากญี่ปุ่น配蔬菜ตามฤดูกาลและเกรติน-potato with truffle',
+                'lobster': 'กุ้งก้ามกรามเมน',
+                'lobster-desc': 'กุ้งก้ามกรามเมนสดกับซอสเนยวานิลลาและข้าวป่าม',
+                'chocolate-souffle': 'ช็อกโกแลตซูฟเฟ',
+                'chocolate-souffle-desc': 'ซูฟเฟช็อกโกแลตอบอุ่น配ไอศกรีมถั่ววานิลลา',
+                'wine': 'ไวน์พรีเมี่ยม',
+                'wine-desc': 'ไวน์ระดับโลกที่คัดสรรมาอย่างพิถีพิถัน',
+                'serves': 'เสิร์ฟ 1 ท่าน',
+                'per-bottle': 'ต่อขวด',
+                'popular': 'ยอดนิยม',
+                'about-us': 'เกี่ยวกับเรา',
+                'about-text-1': 'เดอะซิลค์ทेबิลเป็นสถานที่อาหารคุณภาพหรูที่รวมเอา原料ดีและเทคนิคการปรุงอาหารจากทั่วโลกมาไว้ด้วยกัน',
+                'about-text-2': 'เชฟรางวัลของเราเตรียมอาหารที่ละเอียดอ่อนและทำให้รสชาติอร่อยจนลืมไม่ได้',
+                'about-text-3': 'เราเชื่อว่าการทานอาหารไม่เพียงแต่เกี่ยวกับอาหาร แต่ยังเกี่ยวกับการสร้างความทรงจำที่จะอยู่ตลอดชีวิต',
+                'contact-us': 'ติดต่อเรา',
+                'visit-us': 'มาเยี่ยมเรา',
+                'address': 'ที่อยู่',
+                'address-detail': '123 Luxury Avenue, Bangkok 10120, Thailand',
+                'phone': 'โทรศัพท์',
+                'email': 'อีเมล',
+                'hours': 'เวลาเปิดทำการ',
+                'hours-detail': 'ทุกวัน: 10:00 - 00:30',
+                'send-message': 'ส่งข้อความถึงเรา',
+                'your-name': 'ชื่อของคุณ',
+                'your-email': 'อีเมลของคุณ',
+                'subject': 'หัวข้อ',
+                'your-message': 'ข้อความของคุณ',
+                'send': 'ส่ง',
+                'footer-desc': 'สัมผัสประสบการณ์การทานอาหารคุณภาพสูงสุดด้วยอาหารฟิวชั่นและบรรยากาศที่หรูหราของเรา',
+                'quick-links': 'ลิงก์รวดเร็ว',
+                'home': 'หน้าแรก',
+                'menu': 'เมนู',
+                'about': 'เกี่ยวกับ',
+                'contact': 'ติดต่อ',
+                'follow-us': 'ติดตามเรา',
+                'book-table': 'จองโต๊ะ',
+                'make-reservation': 'ทำการจอง',
+                'phone-number': 'หมายเลขโทรศัพท์',
+                'date': 'วันที่',
+                'time': 'เวลา',
+                'number-of-guests': 'จำนวนแขก',
+                'confirm-reservation': 'ยืนยันการจอง'
+            },
+            zh: {
+                'hero-title': '盘中的优雅',
+                'hero-subtitle': '体验我们精致融合美食的艺术',
+                'view-menu': '查看菜单',
+                'book-now': '立即预订',
+                'menu-title': '我们的菜单',
+                'all': '全部',
+                'appetizers': '开胃菜',
+                'main-courses': '主菜',
+                'desserts': '甜点',
+                'drinks': '饮品',
+                'caviar-blini': '鱼子酱薄饼',
+                'caviar-blini-desc': '经典俄罗斯薄饼配顶级鱼子酱和鲜奶油',
+                'foie-gras': '鹅肝酱',
+                'foie-gras-desc': '煎鹅肝配焦糖苹果和波特酒汁',
+                'wagyu-steak': 'A5和牛牛排',
+                'wagyu-steak-desc': '日本A5和牛配时令蔬菜和松露土豆泥',
+                'lobster': '缅因州龙虾',
+                'lobster-desc': '新鲜缅因州龙虾配香草黄油酱和野米',
+                'chocolate-souffle': '巧克力舒芙蕾',
+                'chocolate-souffle-desc': '热巧克力舒芙蕾配香草豆冰淇淋',
+                'wine': '精选葡萄酒',
+                'wine-desc': '精选国际葡萄酒系列',
+                'serves': '供1人食用',
+                'per-bottle': '每瓶',
+                'popular': '人气推荐',
+                'about-us': '关于我们',
+                'about-text-1': 'The Silk Table是一家豪华餐厅，汇集了世界各地的顶级食材和烹饪技术。',
+                'about-text-2': '我们的获奖厨师创造出精致的菜肴，让您的味蕾得到满足，提供难忘的用餐体验。',
+                'about-text-3': '我们相信，用餐不仅仅是关于食物，更是关于创造终生难忘的回忆。',
+                'contact-us': '联系我们',
+                'visit-us': '访问我们',
+                'address': '地址',
+                'address-detail': '泰国曼谷10120号豪华大道123号',
+                'phone': '电话',
+                'email': '电子邮件',
+                'hours': '营业时间',
+                'hours-detail': '每日：10:00 - 00:30',
+                'send-message': '给我们留言',
+                'your-name': '您的姓名',
+                'your-email': '您的电子邮件',
+                'subject': '主题',
+                'your-message': '您的留言',
+                'send': '发送',
+                'footer-desc': '体验我们精致融合美食和优雅氛围的顶级用餐体验。',
+                'quick-links': '快速链接',
+                'home': '首页',
+                'menu': '菜单',
+                'about': '关于',
+                'contact': '联系',
+                'follow-us': '关注我们',
+                'book-table': '预订餐桌',
+                'make-reservation': '预订',
+                'phone-number': '电话号码',
+                'date': '日期',
+                'time': '时间',
+                'number-of-guests': '客人数量',
+                'confirm-reservation': '确认预订'
+            },
+            ko: {
+                'hero-title': '접시 위의 우아함',
+                'hero-subtitle': '우리의精致한 fusion 요리를 통해 미식의 예술을 경험하세요',
+                'view-menu': '메뉴 보기',
+                'book-now': '예약하기',
+                'menu-title': '우리의 메뉴',
+                'all': '전체',
+                'appetizers': '전채',
+                'main-courses': '주요 요리',
+                'desserts': '디저트',
+                'drinks': '음료',
+                'caviar-blini': '캐비어 블리니',
+                'caviar-blini-desc': '프리미엄 캐비어와 생크림이 곁들여진 클래식 러시아 블리니',
+                'foie-gras': '포아그라 테린',
+                'foie-gras-desc': '카라멜 사과와 포트 와인 감소액이 곁들여진 팬 구이 포아그라',
+                'wagyu-steak': 'A5 와규 스테이크',
+                'wagyu-steak-desc': '계절 야채와 트러플 감자 그라탱이 곁들여진 일본 A5 와규 소고기',
+                'lobster': '메인 랍스터',
+                'lobster-desc': '바닐라 버터 소스와 야생 쌀이 곁들여진 신선한 메인 랍스터',
+                'chocolate-souffle': '초콜릿 수플레',
+                'chocolate-souffle-desc': '바닐라 빈 아이스크림이 곁들여진 따뜻한 초콜릿 수플레',
+                'wine': '프리미엄 와인 선택',
+                'wine-desc': '엄선된 국제 와인 컬렉션',
+                'serves': '1 인분',
+                'per-bottle': '병 당',
+                'popular': '인기 메뉴',
+                'about-us': '우리에 대하여',
+                'about-text-1': 'The Silk Table은 전 세계의 최고급 재료와 요리 기술을 결합한 럭셔리 다이닝 장소입니다.',
+                'about-text-2': '우리의 수상 경력 있는 셰프들은 맛을 자극하고 잊을 수 없는 식사 경험을 제공하는精致한 요리를 창조합니다.',
+                'about-text-3': '우리는 식사가 음식에 관한 것뿐만 아니라 평생을 기억할 추억을 만드는 것이라고 믿습니다.',
+                'contact-us': '연락처',
+                'visit-us': '방문하세요',
+                'address': '주소',
+                'address-detail': '태국 방콕 10120, 럭셔리 애비뉴 123',
+                'phone': '전화',
+                'email': '이메일',
+                'hours': '영업 시간',
+                'hours-detail': '매일: 10:00 - 00:30',
+                'send-message': '메시지 보내기',
+                'your-name': '이름',
+                'your-email': '이메일',
+                'subject': '제목',
+                'your-message': '메시지',
+                'send': '보내기',
+                'footer-desc': '우리의精致한 fusion 요리와 우아한 분위기로 최고의 미식 경험을 만나보세요.',
+                'quick-links': '빠른 링크',
+                'home': '홈',
+                'menu': '메뉴',
+                'about': '소개',
+                'contact': '연락처',
+                'follow-us': '팔로우하세요',
+                'book-table': '테이블 예약',
+                'make-reservation': '예약하기',
+                'phone-number': '전화 번호',
+                'date': '날짜',
+                'time': '시간',
+                'number-of-guests': '손님 수',
+                'confirm-reservation': '예약 확인'
+            },
+            ja: {
+                'hero-title': 'お皿の上の優雅さ',
+                'hero-subtitle': '私たちの精細な融合料理で美食の芸術を体験してください',
+                'view-menu': 'メニューを見る',
+                'book-now': '予約する',
+                'menu-title': '私たちのメニュー',
+                'all': 'すべて',
+                'appetizers': '前菜',
+                'main-courses': 'メインコース',
+                'desserts': 'デザート',
+                'drinks': 'ドリンク',
+                'caviar-blini': 'キャビアブリニ',
+                'caviar-blini-desc': 'プレミアムキャビアと生クリームを添えた古典的なロシアンブリニ',
+                'foie-gras': 'フォアグラテリーヌ',
+                'foie-gras-desc': 'カラメルリンゴとポートワインリダクションを添えたパン焼きフォアグラ',
+                'wagyu-steak': 'A5和牛ステーキ',
+                'wagyu-steak-desc': '季節の野菜とトリュフポテトグラタンを添えた日本のA5和牛',
+                'lobster': 'メインロブスター',
+                'lobster-desc': 'バニラバターソースと野生米を添えた新鮮なメインロブスター',
+                'chocolate-souffle': 'チョコレートスフレ',
+                'chocolate-souffle-desc': 'バニラビーンアイスクリームを添えた温かいチョコレートスフレ',
+                'wine': 'プレミアムワインセレクション',
+                'wine-desc': '厳選された国際的なワインコレクション',
+                'serves': '1人前',
+                'per-bottle': '1本あたり',
+                'popular': '人気メニュー',
+                'about-us': '会社概要',
+                'about-text-1': 'The Silk Tableは、世界中の最高級食材と調理技術を融合させた高級レストランです。',
+                'about-text-2': '受賞歴のあるシェフたちが、味覚を刺激し、忘れられない食体験を提供する精細な料理を創造します。',
+                'about-text-3': '私たちは、食事とは食べ物だけでなく、一生の思い出を作ることだと信じています。',
+                'contact-us': 'お問い合わせ',
+                'visit-us': 'ご来店ください',
+                'address': '住所',
+                'address-detail': 'タイ、バンコク10120、ラグジュアリー通り123番地',
+                'phone': '電話',
+                'email': 'メール',
+                'hours': '営業時間',
+                'hours-detail': '毎日：10:00 - 00:30',
+                'send-message': 'メッセージを送る',
+                'your-name': 'お名前',
+                'your-email': 'メールアドレス',
+                'subject': '件名',
+                'your-message': 'メッセージ',
+                'send': '送信',
+                'footer-desc': '私たちの精細な融合料理と優雅な雰囲気で最高の食体験をお楽しみください。',
+                'quick-links': 'クイックリンク',
+                'home': 'ホーム',
+                'menu': 'メニュー',
+                'about': '会社概要',
+                'contact': 'お問い合わせ',
+                'follow-us': 'フォローしてください',
+                'book-table': 'テーブル予約',
+                'make-reservation': '予約をする',
+                'phone-number': '電話番号',
+                'date': '日付',
+                'time': '時間',
+                'number-of-guests': 'ゲスト数',
+                'confirm-reservation': '予約を確認'
+            },
+            ru: {
+                'hero-title': 'Элегантность на тарелке',
+                'hero-subtitle': 'Опытвайте искусство изысканного ресторанного обслуживания с нашими изысканными фьюжн-блюдами',
+                'view-menu': 'Посмотреть меню',
+                'book-now': 'Забронировать стол',
+                'menu-title': 'Наше меню',
+                'all': 'Все',
+                'appetizers': 'Закуски',
+                'main-courses': 'Основные блюда',
+                'desserts': 'Десерты',
+                'drinks': 'Напитки',
+                'caviar-blini': 'Кавiarные блины',
+                'caviar-blini-desc': 'Классические русские блины с премиальной икры и сметаной',
+                'foie-gras': 'Террин из фуа-гра',
+                'foie-gras-desc': 'Жареный в сковороде фуа-гра с карамельными яблоками и портвейном соусом',
+                'wagyu-steak': 'Стейк из вагиу A5',
+                'wagyu-steak-desc': 'Японская говядина вагиу A5 с сезонными овощами и трюфельным картофельным гратеном',
+                'lobster': 'Майне лобстер',
+                'lobster-desc': 'Свежий лобстер из Мэйна с ванильным масляным соусом и диким рисом',
+                'chocolate-souffle': 'Шоколадный суфле',
+                'chocolate-souffle-desc': 'Теплое шоколадное суфле с ванильным мороженым',
+                'wine': 'Премиальный выбор вин',
+                'wine-desc': 'Отобранная коллекция международных вин',
+                'serves': 'На одного человека',
+                'per-bottle': 'За бутылку',
+                'popular': 'Популярно',
+                'about-us': 'О нас',
+                'about-text-1': 'The Silk Table - это роскошное ресторанное заведение, которое объединяет самые лучшие ингредиенты и кулинарные техники со всего мира.',
+                'about-text-2': 'Наши награждаемые шеф-повара создают изысканные блюда, которые радуют вкусовые рецепторы и предоставляют незабываемый ресторанный опыт.',
+                'about-text-3': 'Мы верим, что ресторанное обслуживание - это не только еда, но и создание воспоминаний, которые останутся с вами на всю жизнь.',
+                'contact-us': 'Связаться с нами',
+                'visit-us': 'Посетите нас',
+                'address': 'Адрес',
+                'address-detail': '123 Luxury Avenue, Bangkok 10120, Thailand',
+                'phone': 'Телефон',
+                'email': 'Email',
+                'hours': 'Часы работы',
+                'hours-detail': 'Ежедневно: 10:00 - 00:30',
+                'send-message': 'Отправить сообщение',
+                'your-name': 'Ваше имя',
+                'your-email': 'Ваш email',
+                'subject': 'Тема',
+                'your-message': 'Ваше сообщение',
+                'send': 'Отправить',
+                'footer-desc': 'Опытвайте совершенство ресторанного обслуживания с нашими изысканными фьюжн-блюдами и элегантной атмосферой.',
+                'quick-links': 'Быстрые ссылки',
+                'home': 'Главная',
+                'menu': 'Меню',
+                'about': 'О нас',
+                'contact': 'Контакты',
+                'follow-us': 'Следите за нами',
+                'book-table': 'Забронировать стол',
+                'make-reservation': 'Сделать резерв',
+                'phone-number': 'Номер телефона',
+                'date': 'Дата',
+                'time': 'Время',
+                'number-of-guests': 'Количество гостей',
+                'confirm-reservation': 'Подтвердить резерв'
+            }
+        };
+        
+        // Set default language
+        let currentLanguage = 'en';
+        
+        // Function to change language
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            document.getElementById('current-language').textContent = lang.toUpperCase();
+            
+            // Update all elements with data-lang-key attribute
+            document.querySelectorAll('[data-lang-key]').forEach(el => {
+                const key = el.getAttribute('data-lang-key');
+                if (translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+        }
+        
+        // Event listeners for language options
+        document.querySelectorAll('.language-option').forEach(option => {
+            option.addEventListener('click', function(e) {
+                e.preventDefault();
+                const lang = this.getAttribute('data-lang');
+                changeLanguage(lang);
+            });
+        });
+        
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking on a nav link
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('main-nav');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Menu category filtering
+        document.querySelectorAll('.menu-category').forEach(category => {
+            category.addEventListener('click', function() {
+                // Remove active class from all categories
+                document.querySelectorAll('.menu-category').forEach(cat => {
+                    cat.classList.remove('active');
+                });
+                
+                // Add active class to clicked category
+                this.classList.add('active');
+                
+                const categoryValue = this.getAttribute('data-category');
+                
+                // Show/hide menu items based on category
+                document.querySelectorAll('.menu-item').forEach(item => {
+                    if (categoryValue === 'all' || item.getAttribute('data-category') === categoryValue) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // Reservation modal
+        const reservationBtn = document.getElementById('reservation');
+        const reservationModal = document.getElementById('reservation-modal');
+        const closeModal = document.getElementById('close-modal');
+        
+        reservationBtn.addEventListener('click', function() {
+            reservationModal.classList.remove('hidden');
+        });
+        
+        closeModal.addEventListener('click', function() {
+            reservationModal.classList.add('hidden');
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === reservationModal) {
+                reservationModal.classList.add('hidden');
+            }
+        });
+        
+        // Form submission handlers
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            this.reset();
+        });
+        
+        document.getElementById('reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your reservation! We will confirm it shortly.');
+            this.reset();
+            reservationModal.classList.add('hidden');
+        });
+        
+        // Set minimum date for reservation to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('res-date').min = today;
+    </script>
+</body>
+</html>
